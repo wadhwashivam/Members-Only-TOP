@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>All Messages</h1>
+    <% if (messages && messages.length > 0) { %>
+        <% messages.forEach(message => { %>
+            <div style="border: 1px solid black; padding: 10px; margin-bottom: 10px;">
+                <h2><%= message.title %></h2>
+                <p><%= message.message %></p>
+
+                <% if (locals.user && locals.user.membership_status === true) { %>
+                    <p><strong>Author:</strong><%= message.first_name %> <%= message.last_name %></p>
+                    <p><strong>Date:</strong><%= message.timestamp %></p>
+                <% } else { %>   
+                    <p><strong>Author:</strong> Anonymous (Join the Club to see!)</p>
+
+                <% } if (locals.user && locals.user.is_admin === true) { %>
+                    <form action="/messages/<%= message.id %>/delete" method="POST">
+                        <button type="submit">Delete Message</button>
+                    </form>
+                <% }}) %>
+            </div>
+    <% } else { %>
+        <p>No messages yet. Be the first to post.</p>
+        <a href="/messages/create-message">Create a New Message</a>
+    <% } %>
+</body>
+</html>
